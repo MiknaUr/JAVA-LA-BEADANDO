@@ -30,4 +30,9 @@ public class MessageController {
         model.addAttribute("message", message);
         return "kapcsolat_elkuldve";
     }
+    @GetMapping("/uzenetek")
+    public String messages(Model model) {
+        model.addAttribute("messages", messageRepository.findAllByOrderBySentAtDesc());
+        return "uzenetek";
+    }
 }

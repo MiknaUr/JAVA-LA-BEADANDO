@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Üzenetek')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>Üzenetek</h1>
+                    </header>
+                    <p>A Kapcsolat menüben elküldött üzenetek, a legfrissebb elöl.</p>
+                    <p th:if="${#lists.isEmpty(messages)}">Még nem érkezett üzenet.</p>
+                    <div class="table-wrapper" th:unless="${#lists.isEmpty(messages)}">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Küldés ideje</th>
+                                    <th>Név</th>
+                                    <th>E-mail cím</th>
+                                    <th>Tárgy</th>
+                                    <th>Üzenet</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="message : ${messages}">
+                                    <td th:text="${#temporals.format(message.sentAt, 'yyyy.MM.dd HH:mm:ss')}"></td>
+                                    <td th:text="${message.name}"></td>
+                                    <td th:text="${message.email}"></td>
+                                    <td th:text="${message.subject}"></td>
+                                    <td th:text="${message.text}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+</body>
+</html>
