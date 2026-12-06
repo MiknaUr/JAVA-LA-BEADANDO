@@ -1,18 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Registration</title>
-</head>
-<body>
-    <div th:replace="~{menu :: menu}"></div>
-    <hr>
-    <h1>Registration</h1>
-    <p th:if="${error}" th:text="${error}" style="color: red"></p>
-    <form th:action="@{/register}" method="post">
-        <label>Username:</label><input type="text" name="username" required><br>
-        <label>Password:</label><input type="password" name="password" required><br>
-        <button type="submit">Register</button>
-    </form>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Regisztráció')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>Regisztráció</h1>
+                    </header>
+                    <p th:if="${error}" th:text="${error}" style="color: #ec8d81;"></p>
+                    <form th:action="@{/register}" method="post">
+                        <div class="fields">
+                            <div class="field half">
+                                <label for="username">Felhasználónév</label>
+                                <input type="text" name="username" id="username" required />
+                            </div>
+                            <div class="field half">
+                                <label for="password">Jelszó</label>
+                                <input type="password" name="password" id="password" required />
+                            </div>
+                        </div>
+                        <ul class="actions">
+                            <li><input type="submit" value="Regisztráció" class="primary" /></li>
+                        </ul>
+                    </form>
+                    <p>Már van fiókja? <a th:href="@{/login}">Jelentkezzen be itt.</a></p>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
 </body>
 </html>
