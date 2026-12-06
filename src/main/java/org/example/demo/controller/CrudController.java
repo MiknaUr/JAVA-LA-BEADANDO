@@ -1,23 +1,29 @@
 package org.example.demo.controller;
 import org.example.demo.entity.Szinesz;
+import org.example.demo.repository.KapottRepository;
 import org.example.demo.repository.SzineszRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 @Controller
 public class CrudController {
     private final SzineszRepository szineszRepository;
+    private final KapottRepository kapottRepository;
 
-    public CrudController(SzineszRepository szineszRepository) {
+    public CrudController(SzineszRepository szineszRepository, KapottRepository kapottRepository) {
         this.szineszRepository = szineszRepository;
+        this.kapottRepository = kapottRepository;
     }
 
     @GetMapping("/crud")
@@ -46,6 +52,52 @@ public class CrudController {
         szinesz.setId(null);
         szineszRepository.save(szinesz);
         redirectAttributes.addFlashAttribute("uzenet", szinesz.getNev() + " adatait sikeresen elmentettük.");
+        return "redirect:/crud";
+    }
+
+    @GetMapping("/crud/szerkeszt/{id}")
+    public String szerkesztUrlap(@PathVariable Integer id, Model model, RedirectAttributes redirectAttributes) {
+        Optional<Szinesz> szinesz = szineszRepository.findById(id);
+        if (szinesz.isEmpty()) {
+            redirectAttributes.addFlashAttribute("uzenet", "A keresett színész nem található.");
+            return "redirect:/crud";
+        }
+        model.addAttribute("szinesz", szinesz.get());
+        model.addAttribute("cim", "Színész adatainak módosítása");
+        model.addAttribute("muvelet", "/crud/szerkeszt/" + id);
+        return "crud-urlap";
+    }
+
+    @PostMapping("/crud/szerkeszt/{id}")
+    public String szerkesztMentes(@PathVariable Integer id, @ModelAttribute Szinesz szinesz, BindingResult bindingResult, Model model, RedirectAttributes redirectAttributes) {
+        if (!szineszRepository.existsById(id)) {
+            redirectAttributes.addFlashAttribute("uzenet", "A keresett színész nem található.");
+            return "redirect:/crud";
+        }
+        List<String> hibak = ellenoriz(szinesz, bindingResult);
+        if (!hibak.isEmpty()) {
+            model.addAttribute("hibak", hibak);
+            model.addAttribute("cim", "Színész adatainak módosítása");
+            model.addAttribute("muvelet", "/crud/szerkeszt/" + id);
+            return "crud-urlap";
+        }
+        szinesz.setId(id);
+        szineszRepository.save(szinesz);
+        redirectAttributes.addFlashAttribute("uzenet", szinesz.getNev() + " adatait sikeresen módosítottuk.");
+        return "redirect:/crud";
+    }
+
+    @Transactional
+    @PostMapping("/crud/torol/{id}")
+    public String torol(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+        Optional<Szinesz> szinesz = szineszRepository.findById(id);
+        if (szinesz.isEmpty()) {
+            redirectAttributes.addFlashAttribute("uzenet", "A keresett színész nem található.");
+            return "redirect:/crud";
+        }
+        kapottRepository.deleteBySzinesz(szinesz.get());
+        szineszRepository.delete(szinesz.get());
+        redirectAttributes.addFlashAttribute("uzenet", szinesz.get().getNev() + " adatait és elismeréseit töröltük.");
         return "redirect:/crud";
     }
 
