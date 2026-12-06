@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="utf-8" />
+    <title th:text="${title} + ' | A Nemzet Színésze'">A Nemzet Színésze</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <link rel="stylesheet" th:href="@{/assets/css/main.css}" />
+    <noscript><link rel="stylesheet" th:href="@{/assets/css/noscript.css}" /></noscript>
+</head>
+<body>
+    <header id="header" th:fragment="header(alt)" th:classappend="${alt} ? 'alt'">
+        <a th:href="@{/}" class="logo"><strong>A Nemzet Színésze</strong></a>
+        <nav>
+            <a href="#menu">Menü</a>
+        </nav>
+    </header>
+
+    <footer id="footer" th:fragment="footer">
+        <div class="inner">
+            <ul class="copyright">
+                <li>Mikna Dávid Ervin (D1F6OL)</li>
+                <li>Soltész-Kéri Gábor János (D0345Y)</li>
+                <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <th:block th:fragment="scripts">
+        <script th:src="@{/assets/js/jquery.min.js}"></script>
+        <script th:src="@{/assets/js/jquery.scrolly.min.js}"></script>
+        <script th:src="@{/assets/js/jquery.scrollex.min.js}"></script>
+        <script th:src="@{/assets/js/browser.min.js}"></script>
+        <script th:src="@{/assets/js/breakpoints.min.js}"></script>
+        <script th:src="@{/assets/js/util.js}"></script>
+        <script th:src="@{/assets/js/main.js}"></script>
+    </th:block>
+</body>
+</html>

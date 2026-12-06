@@ -44,7 +44,7 @@ public class WebSecurityConfig {
                 http
                 .authenticationProvider(authenticationProvider())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/adatbazis", "/kapcsolat", "/diagram", "/rest", "/api/**", "/register", "/login", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/", "/adatbazis", "/kapcsolat", "/diagram", "/rest", "/api/**", "/register", "/login", "/css/**", "/js/**", "/assets/**", "/images/**", "/error").permitAll()
                         .requestMatchers("/uzenetek").hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/crud/**").hasRole("ADMIN")
                         .anyRequest()

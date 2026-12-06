@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html   xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
-    <nav th:fragment="menu">
-        <a th:href="@{/}">Home</a>
-        <span sec:authorize="isAnonymous()"> | <a th:href="@{/register}">Register</a>  | <a th:href="@{/login}">Login</a></span>
-        <span sec:authorize="isAuthenticated()"> |
-            <form th:action="@{/logout}" method="post" style="display: inline">
-                <button type="submit">Logout</button>
-            </form>
-        </span>
+    <nav id="menu" th:fragment="menu">
+        <ul class="links">
+            <li><a th:href="@{/}">Főoldal</a></li>
+            <li><a th:href="@{/adatbazis}">Adatbázis</a></li>
+            <li><a th:href="@{/kapcsolat}">Kapcsolat</a></li>
+            <li sec:authorize="isAuthenticated()"><a th:href="@{/uzenetek}">Üzenetek</a></li>
+            <li><a th:href="@{/diagram}">Diagram</a></li>
+            <li sec:authorize="hasRole('ADMIN')"><a th:href="@{/crud}">CRUD</a></li>
+            <li><a th:href="@{/rest}">REST</a></li>
+        </ul>
+        <ul class="actions stacked" sec:authorize="isAnonymous()">
+            <li><a th:href="@{/login}" class="button primary fit">Bejelentkezés</a></li>
+            <li><a th:href="@{/register}" class="button fit">Regisztráció</a></li>
+        </ul>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <ul class="actions stacked">
+                <li><button type="submit" class="button fit">Kijelentkezés</button></li>
+            </ul>
+        </form>
     </nav>
 </body>
 </html>

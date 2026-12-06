@@ -19,7 +19,7 @@
 - Commit 1: terv.md, .gitignore (temp, target, .idea), a 08-09 Spring Boot Security Autentikáció megoldás bemásolása a Megoldasok mappából
 - Commit 2: application.properties a d1f6ol adatbázissal (${MYSQL_HOST:localhost}), WAR csomagolás a Linux útmutató szerint (packaging war, spring-boot-starter-tomcat provided, ServletInitializer)
 - Commit 3: WebSecurityConfig a menüpontok útvonalaival (/, /adatbazis, /kapcsolat, /diagram, /rest és /api/** nyilvános, /uzenetek bejelentkezve, /crud/** admin), CSRF kivétel az /api/** útvonalakra, átirányítások context path függetlenül
-- Commit 4: Ingyenes reszponzív téma, közös Thymeleaf layout, menü váz minden menüponttal és szerepkör szerinti láthatósággal, lábléc a készítők nevével és Neptun kódjával, a Főoldal képeinek feltöltése
+- Commit 4: Ingyenes reszponzív téma, közös Thymeleaf layout, menü váz minden menüponttal és szerepkör szerinti láthatósággal, lábléc a készítők nevével és Neptun kódjával, a Főoldal képeinek feltöltése, nyilvános elérés a téma fájljaihoz (/assets/**, /images/**) és a hibaoldalhoz (/error)
 - Dev2 felvétele közreműködőnek (Settings, Collaborators)
 - Dev2 klónozza a repót és létrehozza a dev2 branchet a master branchből
 
