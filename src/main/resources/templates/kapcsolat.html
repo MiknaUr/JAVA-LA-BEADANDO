@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Kapcsolat')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>Kapcsolat</h1>
+                    </header>
+                    <p>Kérdése vagy észrevétele van az oldallal kapcsolatban? Írjon nekünk az alábbi űrlapon, üzenetét az oldal tulajdonosa kapja meg.</p>
+                    <form th:action="@{/kapcsolat}" th:object="${message}" method="post">
+                        <div class="fields">
+                            <div class="field half">
+                                <label for="name">Név</label>
+                                <input type="text" th:field="*{name}" id="name" />
+                            </div>
+                            <div class="field half">
+                                <label for="email">E-mail cím</label>
+                                <input type="text" th:field="*{email}" id="email" />
+                            </div>
+                            <div class="field">
+                                <label for="subject">Tárgy</label>
+                                <input type="text" th:field="*{subject}" id="subject" />
+                            </div>
+                            <div class="field">
+                                <label for="text">Üzenet</label>
+                                <textarea th:field="*{text}" id="text" rows="6"></textarea>
+                            </div>
+                        </div>
+                        <ul class="actions">
+                            <li><input type="submit" value="Üzenet küldése" class="primary" /></li>
+                            <li><input type="reset" value="Törlés" /></li>
+                        </ul>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+</body>
+</html>
