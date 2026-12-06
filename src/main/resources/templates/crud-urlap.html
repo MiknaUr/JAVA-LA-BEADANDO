@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('CRUD')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1 th:text="${cim}">Színész</h1>
+                    </header>
+                    <div class="box" th:if="${hibak}">
+                        <p><strong>Kérjük, javítsa a következő hibákat:</strong></p>
+                        <ul>
+                            <li th:each="hiba : ${hibak}" th:text="${hiba}"></li>
+                        </ul>
+                    </div>
+                    <p>A csillaggal jelölt mezők kitöltése kötelező.</p>
+                    <form th:action="@{${muvelet}}" th:object="${szinesz}" method="post">
+                        <div class="fields">
+                            <div class="field half">
+                                <label for="nev">Név *</label>
+                                <input type="text" th:field="*{nev}" maxlength="100" required />
+                            </div>
+                            <div class="field half">
+                                <label for="szuletesinev">Születési név</label>
+                                <input type="text" th:field="*{szuletesinev}" maxlength="100" />
+                            </div>
+                            <div class="field third">
+                                <label for="szuletett">Született *</label>
+                                <input type="date" th:field="*{szuletett}" required />
+                            </div>
+                            <div class="field third">
+                                <label for="szuletesihely">Születési hely *</label>
+                                <input type="text" th:field="*{szuletesihely}" maxlength="100" required />
+                            </div>
+                            <div class="field third">
+                                <label for="valasztas">Választás *</label>
+                                <input type="date" th:field="*{valasztas}" required />
+                            </div>
+                            <div class="field half">
+                                <label for="elhunyt">Elhunyt</label>
+                                <input type="date" th:field="*{elhunyt}" />
+                            </div>
+                            <div class="field half">
+                                <label for="halalozasihely">Halálozási hely</label>
+                                <input type="text" th:field="*{halalozasihely}" maxlength="100" />
+                            </div>
+                        </div>
+                        <ul class="actions">
+                            <li><input type="submit" value="Mentés" class="primary" /></li>
+                            <li><a th:href="@{/crud}" class="button">Mégse</a></li>
+                        </ul>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+    <style>
+        input[type="date"] {
+            appearance: none;
+            background: rgba(212, 212, 255, 0.035);
+            border: none;
+            border-radius: 0;
+            color: inherit;
+            color-scheme: dark;
+            display: block;
+            font-family: inherit;
+            font-size: inherit;
+            height: 2.75em;
+            outline: 0;
+            padding: 0 1em;
+            width: 100%;
+        }
+        input[type="date"]:focus {
+            box-shadow: inset 0 0 0 2px #9bf1ff;
+        }
+    </style>
+</body>
+</html>
