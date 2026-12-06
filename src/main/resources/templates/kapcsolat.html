@@ -17,18 +17,22 @@
                             <div class="field half">
                                 <label for="name">Név</label>
                                 <input type="text" th:field="*{name}" id="name" />
+                                <span style="color: #ec8d81;" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
                             </div>
                             <div class="field half">
                                 <label for="email">E-mail cím</label>
                                 <input type="text" th:field="*{email}" id="email" />
+                                <span style="color: #ec8d81;" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
                             </div>
                             <div class="field">
                                 <label for="subject">Tárgy</label>
                                 <input type="text" th:field="*{subject}" id="subject" />
+                                <span style="color: #ec8d81;" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></span>
                             </div>
                             <div class="field">
                                 <label for="text">Üzenet</label>
                                 <textarea th:field="*{text}" id="text" rows="6"></textarea>
+                                <span style="color: #ec8d81;" th:if="${#fields.hasErrors('text')}" th:errors="*{text}"></span>
                             </div>
                         </div>
                         <ul class="actions">

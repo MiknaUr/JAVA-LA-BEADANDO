@@ -1,5 +1,8 @@
 package org.example.demo.entity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 @Entity
 @Table(name = "messages")
@@ -7,9 +10,17 @@ public class Message {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank(message = "Kérjük, adja meg a nevét!")
+    @Size(max = 100, message = "A név legfeljebb 100 karakter lehet.")
     private String name;
+    @NotBlank(message = "Kérjük, adja meg az e-mail címét!")
+    @Email(message = "Kérjük, érvényes e-mail címet adjon meg!")
     private String email;
+    @NotBlank(message = "Kérjük, adja meg az üzenet tárgyát!")
+    @Size(max = 100, message = "A tárgy legfeljebb 100 karakter lehet.")
     private String subject;
+    @NotBlank(message = "Kérjük, írja be az üzenetét!")
+    @Size(max = 2000, message = "Az üzenet legfeljebb 2000 karakter lehet.")
     @Column(length = 2000)
     private String text;
     @Column(nullable = false)
