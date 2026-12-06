@@ -32,9 +32,9 @@ public class WebSecurityConfig {
                     .stream()
                     .anyMatch(authority -> authority.getAuthority().equals("ROLE_ADMIN"));
             if (isAdmin) {
-                response.sendRedirect("/admin");
+                response.sendRedirect(request.getContextPath() + "/crud");
             } else {
-                response.sendRedirect("/user");
+                response.sendRedirect(request.getContextPath() + "/uzenetek");
             }
         };
     }
@@ -44,11 +44,14 @@ public class WebSecurityConfig {
                 http
                 .authenticationProvider(authenticationProvider())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/register", "/login", "/css/**", "/js/**").permitAll()
-                        .requestMatchers("/user").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/admin").hasRole("ADMIN")
+                        .requestMatchers("/", "/adatbazis", "/kapcsolat", "/diagram", "/rest", "/api/**", "/register", "/login", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/uzenetek").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/crud/**").hasRole("ADMIN")
                         .anyRequest()
                         .authenticated()
+                )
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/api/**")
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
@@ -62,14 +65,14 @@ public class WebSecurityConfig {
                 .exceptionHandling(exception -> exception
                         .defaultAuthenticationEntryPointFor(
                                 (request, response, authException) ->
-                                        response.sendRedirect("/login"), request -> request.getRequestURI().equals("/user")
+                                        response.sendRedirect(request.getContextPath() + "/login"), request -> request.getServletPath().equals("/uzenetek")
                         )
                         .defaultAuthenticationEntryPointFor(
                                 (request, response, authException) ->
-                                        response.sendRedirect("/"),request -> request.getRequestURI().equals("/admin")
+                                        response.sendRedirect(request.getContextPath() + "/"),request -> request.getServletPath().startsWith("/crud")
                         )
                         .accessDeniedHandler(
-                                (request, response, accessDeniedException) -> response.sendRedirect("/")
+                                (request, response, accessDeniedException) -> response.sendRedirect(request.getContextPath() + "/")
                         )
                 );
         return http.build();
