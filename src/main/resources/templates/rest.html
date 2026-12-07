@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('REST')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>REST API</h1>
+                    </header>
+                    <p>Az alkalmazás RESTful API felületen keresztül is elérhetővé teszi az elismerések (elismeres tábla) adatait. A kérések és válaszok JSON formátumúak. Ha a megadott azonosítóval nincs elismerés, a szerver 404 Not Found választ ad, hiányzó vagy üres megnevezés esetén pedig 400 Bad Request választ. Egy elismerés törlésekor a hozzá tartozó díjazások is törlődnek.</p>
+
+                    <h2>Végpontok</h2>
+                    <div class="table-wrapper">
+                        <table class="alt">
+                            <thead>
+                                <tr>
+                                    <th>Metódus</th>
+                                    <th>Útvonal</th>
+                                    <th>Leírás</th>
+                                    <th>Sikeres válasz</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>GET</td>
+                                    <td><code>/api/elismeresek</code></td>
+                                    <td>Az összes elismerés lekérdezése</td>
+                                    <td>200 OK</td>
+                                </tr>
+                                <tr>
+                                    <td>GET</td>
+                                    <td><code>/api/elismeresek/{id}</code></td>
+                                    <td>Egy elismerés lekérdezése azonosító alapján</td>
+                                    <td>200 OK</td>
+                                </tr>
+                                <tr>
+                                    <td>POST</td>
+                                    <td><code>/api/elismeresek</code></td>
+                                    <td>Új elismerés felvétele</td>
+                                    <td>201 Created</td>
+                                </tr>
+                                <tr>
+                                    <td>PUT</td>
+                                    <td><code>/api/elismeresek/{id}</code></td>
+                                    <td>Egy elismerés megnevezésének módosítása</td>
+                                    <td>200 OK</td>
+                                </tr>
+                                <tr>
+                                    <td>DELETE</td>
+                                    <td><code>/api/elismeresek/{id}</code></td>
+                                    <td>Egy elismerés és díjazásainak törlése</td>
+                                    <td>204 No Content</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Példa JSON</h2>
+                    <div class="row">
+                        <div class="col-6 col-12-small">
+                            <h3>Kérés törzse (POST, PUT)</h3>
+<pre><code>{
+  "megnevezes": "Pro Cultura Hungarica"
+}</code></pre>
+                        </div>
+                        <div class="col-6 col-12-small">
+                            <h3>Válasz (GET, POST, PUT)</h3>
+<pre><code>{
+  "megnevezes": "Kossuth-díj",
+  "id": 12
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <h2>cURL parancsok</h2>
+                    <p>Az alábbi parancsokat közvetlenül bemásolhatja egy Linux vagy Git Bash terminálba. A 13-as azonosító helyére a POST kérés válaszában kapott azonosítót írja.</p>
+                    <h3>Összes elismerés</h3>
+<pre><code>curl -i http://rivendell.nje.hu:9443/d1f6ol/api/elismeresek</code></pre>
+                    <h3>Egy elismerés</h3>
+<pre><code>curl -i http://rivendell.nje.hu:9443/d1f6ol/api/elismeresek/12</code></pre>
+                    <h3>Új elismerés</h3>
+<pre><code>curl -i -X POST -H "Content-Type: application/json" -d '{"megnevezes":"Pro Cultura Hungarica"}' http://rivendell.nje.hu:9443/d1f6ol/api/elismeresek</code></pre>
+                    <h3>Módosítás</h3>
+<pre><code>curl -i -X PUT -H "Content-Type: application/json" -d '{"megnevezes":"Pro Urbe Budapest"}' http://rivendell.nje.hu:9443/d1f6ol/api/elismeresek/13</code></pre>
+                    <h3>Törlés</h3>
+<pre><code>curl -i -X DELETE http://rivendell.nje.hu:9443/d1f6ol/api/elismeresek/13</code></pre>
+
+                    <h2>Kipróbálás</h2>
+                    <p>Itt közvetlenül lekérdezheti az API-t. Hagyja üresen az azonosítót az összes elismerés lekérdezéséhez.</p>
+                    <form id="restDemo" onsubmit="return false;">
+                        <div class="fields">
+                            <div class="field half">
+                                <label for="demoId">Azonosító</label>
+                                <input type="text" id="demoId" inputmode="numeric" placeholder="például 12" />
+                            </div>
+                        </div>
+                        <ul class="actions">
+                            <li><button type="submit" id="demoGomb" class="button primary">GET kérés küldése</button></li>
+                        </ul>
+                    </form>
+                    <p id="demoAllapot"></p>
+<pre><code id="demoValasz"></code></pre>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+    <script th:inline="javascript">
+        const apiUrl = /*[[@{/api/elismeresek}]]*/ '/api/elismeresek';
+        document.getElementById('restDemo').addEventListener('submit', function () {
+            const id = document.getElementById('demoId').value.trim();
+            const allapot = document.getElementById('demoAllapot');
+            const valasz = document.getElementById('demoValasz');
+            if (id !== '' && !/^\d+$/.test(id)) {
+                allapot.textContent = 'Az azonosító csak számjegyekből állhat.';
+                valasz.textContent = '';
+                return;
+            }
+            const url = id === '' ? apiUrl : apiUrl + '/' + id;
+            allapot.textContent = 'GET ' + url;
+            fetch(url, { headers: { 'Accept': 'application/json' } })
+                .then(function (response) {
+                    allapot.textContent = 'GET ' + url + ' : ' + response.status + (response.status === 404 ? ' (nincs ilyen elismerés)' : '');
+                    return response.ok ? response.json() : null;
+                })
+                .then(function (adat) {
+                    valasz.textContent = adat === null ? '' : JSON.stringify(adat, null, 2);
+                })
+                .catch(function () {
+                    allapot.textContent = 'A kérés nem sikerült.';
+                    valasz.textContent = '';
+                });
+        });
+    </script>
+</body>
+</html>

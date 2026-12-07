@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('Diagram')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>Diagram</h1>
+                    </header>
+                    <p>A diagram azt mutatja, hogy A Nemzet Színésze cím birtokosai közül ki hány jelentősebb elismerést kapott 2015. december 31-ig. Az adatbázisban összesen <strong th:text="${osszes}">0</strong> díjazás szerepel. Ha az egeret egy sáv fölé viszi, megjelenik a pontos érték.</p>
+                    <h3>Elismerések száma színészenként</h3>
+                    <div style="position: relative; height: 900px;">
+                        <canvas id="elismeresDiagram" aria-label="Elismerések száma színészenként" role="img"></canvas>
+                    </div>
+                    <ul class="actions">
+                        <li><a th:href="@{/adatbazis}" class="button next">Az adatok táblázatban</a></li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script th:inline="javascript">
+        const nevek = /*[[${nevek}]]*/ [];
+        const ertekek = /*[[${ertekek}]]*/ [];
+        Chart.defaults.color = 'rgba(244, 244, 255, 0.8)';
+        Chart.defaults.font.family = '"Source Sans Pro", Helvetica, sans-serif';
+        new Chart(document.getElementById('elismeresDiagram'), {
+            type: 'bar',
+            data: {
+                labels: nevek,
+                datasets: [{
+                    label: 'Elismerések száma',
+                    data: ertekek,
+                    backgroundColor: '#4aa8e0',
+                    hoverBackgroundColor: '#7cc2ec',
+                    borderRadius: 4,
+                    borderSkipped: 'start',
+                    barPercentage: 0.7
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.parsed.x + ' elismerés';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 },
+                        grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                        title: { display: true, text: 'Elismerések száma' }
+                    },
+                    y: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

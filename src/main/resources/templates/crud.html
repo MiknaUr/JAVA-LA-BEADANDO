@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layout :: head('CRUD')}"></head>
+<body class="is-preload">
+    <div id="wrapper">
+        <header th:replace="~{layout :: header(false)}"></header>
+        <nav th:replace="~{menu :: menu}"></nav>
+        <div id="main" class="alt">
+            <section>
+                <div class="inner">
+                    <header class="major">
+                        <h1>CRUD</h1>
+                    </header>
+                    <p>Ezen az oldalon adminisztrátorként felvehet, módosíthat és törölhet adatokat A Nemzet Színésze cím birtokosairól. Egy színész törlésekor az elismerései is törlődnek.</p>
+                    <div class="box" th:if="${uzenet}">
+                        <p th:text="${uzenet}"></p>
+                    </div>
+                    <ul class="actions">
+                        <li><a th:href="@{/crud/uj}" class="button primary">Új színész felvétele</a></li>
+                    </ul>
+                    <div class="table-wrapper">
+                        <table class="alt">
+                            <thead>
+                                <tr>
+                                    <th>Azonosító</th>
+                                    <th>Név</th>
+                                    <th>Születési név</th>
+                                    <th>Választás</th>
+                                    <th>Született</th>
+                                    <th>Születési hely</th>
+                                    <th>Elhunyt</th>
+                                    <th>Halálozási hely</th>
+                                    <th>Műveletek</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="sz : ${szineszek}">
+                                    <td th:text="${sz.id}"></td>
+                                    <td th:text="${sz.nev}"></td>
+                                    <td th:text="${sz.szuletesinev}"></td>
+                                    <td th:text="${#temporals.format(sz.valasztas, 'yyyy.MM.dd')}"></td>
+                                    <td th:text="${#temporals.format(sz.szuletett, 'yyyy.MM.dd')}"></td>
+                                    <td th:text="${sz.szuletesihely}"></td>
+                                    <td th:text="${sz.elhunyt != null} ? ${#temporals.format(sz.elhunyt, 'yyyy.MM.dd')} : ''"></td>
+                                    <td th:text="${sz.halalozasihely}"></td>
+                                    <td>
+                                        <ul class="actions stacked" style="margin: 0;">
+                                            <li><a th:href="@{/crud/szerkeszt/{id}(id=${sz.id})}" class="button small">Szerkesztés</a></li>
+                                            <li>
+                                                <form th:action="@{/crud/torol/{id}(id=${sz.id})}" method="post" style="margin: 0;" th:data-nev="${sz.nev}" onsubmit="return confirm('Biztosan törölni szeretné ' + this.dataset.nev + ' adatait és elismeréseit?');">
+                                                    <button type="submit" class="button small">Törlés</button>
+                                                </form>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <footer th:replace="~{layout :: footer}"></footer>
+    </div>
+    <th:block th:replace="~{layout :: scripts}"></th:block>
+</body>
+</html>

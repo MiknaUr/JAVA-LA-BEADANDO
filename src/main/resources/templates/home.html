@@ -3,15 +3,112 @@
 <head th:replace="~{layout :: head('Főoldal')}"></head>
 <body class="is-preload">
     <div id="wrapper">
-        <header th:replace="~{layout :: header(false)}"></header>
+        <header th:replace="~{layout :: header(true)}"></header>
         <nav th:replace="~{menu :: menu}"></nav>
-        <div id="main" class="alt">
-            <section>
+        <section id="banner" class="major">
+            <div class="inner">
+                <header class="major">
+                    <h1>A Nemzet Színésze</h1>
+                </header>
+                <div class="content">
+                    <p>Ismerje meg azokat a művészeket, akiket pályatársaik a magyar színjátszás legnagyobbjai közé emeltek.<br />
+                    Életutak, elismerések és adatok 2000 és 2015 között.</p>
+                    <ul class="actions">
+                        <li><a href="#bemutato" class="button next scrolly">Ismerkedjen meg a címmel</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <div id="main">
+            <section id="one" class="tiles">
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic01.webp}" alt="Arany színházi álarcok, a vígjáték és a tragédia jelképe" />
+                    </span>
+                    <header class="major">
+                        <h3><a href="#bemutato" class="link scrolly">A cím</a></h3>
+                        <p>Mit jelent A Nemzet Színésze?</p>
+                    </header>
+                </article>
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic02.webp}" alt="Fekete-fehér forgatási jelenet reflektorfénnyel és kamerával" />
+                    </span>
+                    <header class="major">
+                        <h3><a th:href="@{/adatbazis}" class="link">Adatbázis</a></h3>
+                        <p>A tagok adatai és elismeréseik táblázatban</p>
+                    </header>
+                </article>
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic03.webp}" alt="Színészek forgatókönyvekkel a kezükben, háttal a reflektorok felé fordulva" />
+                    </span>
+                    <header class="major">
+                        <h3><a th:href="@{/diagram}" class="link">Diagram</a></h3>
+                        <p>Ki hány elismerést kapott pályája során?</p>
+                    </header>
+                </article>
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic04.webp}" alt="Gyermek nyúl a rudakra tűzött színházi maszkok felé" />
+                    </span>
+                    <header class="major">
+                        <h3><a href="#valasztas" class="link scrolly">A választás</a></h3>
+                        <p>Hogyan kerül új tag a tizenkettő közé?</p>
+                    </header>
+                </article>
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic05.webp}" alt="Színész szöveget próbál egy széken ülve a reflektorok fényében" />
+                    </span>
+                    <header class="major">
+                        <h3><a th:href="@{/kapcsolat}" class="link">Kapcsolat</a></h3>
+                        <p>Írjon nekünk üzenetet</p>
+                    </header>
+                </article>
+                <article>
+                    <span class="image">
+                        <img th:src="@{/images/pic06.webp}" alt="Kézben tartott, nyomtatott forgatókönyv lapjai" />
+                    </span>
+                    <header class="major">
+                        <h3><a th:href="@{/rest}" class="link">REST API</a></h3>
+                        <p>Az elismerések adatai programból is elérhetők</p>
+                    </header>
+                </article>
+            </section>
+            <section id="bemutato">
                 <div class="inner">
                     <header class="major">
-                        <h1>Főoldal</h1>
+                        <h2>A cím története</h2>
                     </header>
-                    <p sec:authorize="isAuthenticated()">Bejelentkezett felhasználó: <strong sec:authentication="name"></strong></p>
+                    <p>A Nemzet Színésze címet 2000-ben hozták létre a Nemzeti Színház kezdeményezésére, hogy a legkiemelkedőbb magyar színművészek életművét méltó módon ismerjék el. Az első tizenkét művész 2000. augusztus 22-én vehette át a címet a Nemzeti Színházban. Közöttük volt többek között Bessenyei Ferenc, Garas Dezső, Kállai Ferenc, Psota Irén, Sinkovits Imre és Törőcsik Mari.</p>
+                    <p>A címet egyszerre legfeljebb tizenketten viselhetik, és aki megkapta, élete végéig megtartja. A kitüntetéssel életjáradék is jár, így a cím nemcsak erkölcsi, hanem anyagi megbecsülést is jelent.</p>
+                    <p sec:authorize="isAuthenticated()">Üdvözöljük, <strong sec:authentication="name"></strong>!</p>
+                </div>
+            </section>
+            <section id="valasztas">
+                <div class="inner">
+                    <header class="major">
+                        <h2>A választás rendje</h2>
+                    </header>
+                    <p>Ha a testület egyik tagja elhunyt, a helyére a cím élő birtokosai maguk választanak utódot a pályatársak közül. A jelöltnek betöltött 62 éves kornak és legalább negyven év színészi pályának, vagy a Nemzeti Színház színpadán legalább húsz évadnak kell mögötte állnia. Bár szabály nem írja elő, a tagok hagyományosan férfi helyére férfit, nő helyére nőt választanak.</p>
+                    <div class="row">
+                        <div class="col-4 col-12-small">
+                            <h3>28 művész</h3>
+                            <p>Ennyien viselték a címet 2000 és 2015 vége között.</p>
+                        </div>
+                        <div class="col-4 col-12-small">
+                            <h3>12 elismerés</h3>
+                            <p>A Kossuth-díjtól a Jászai Mari-díjig az adatbázisban szereplő díjak és kitüntetések.</p>
+                        </div>
+                        <div class="col-4 col-12-small">
+                            <h3>176 díjazás</h3>
+                            <p>Ennyi alkalommal kaptak elismerést a tagok a nyilvántartás szerint.</p>
+                        </div>
+                    </div>
+                    <ul class="actions">
+                        <li><a th:href="@{/adatbazis}" class="button next">Tekintse meg az adatokat</a></li>
+                    </ul>
                 </div>
             </section>
         </div>
